@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A change is coming — Q3 2026</title>
+<style>
+  :root {
+    --ink: #12181F;
+    --structure: #1E2A38;
+    --paper: #E8E2D6;
+    --amber: #D4762A;
+    --grid-line: #8A95A3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  @font-face {
+    font-family: 'system-grotesk';
+    src: local('Helvetica Neue');
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--ink);
+    overflow: hidden;
+  }
+
+  body {
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* Blueprint grid background */
+  .grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--structure) 1px, transparent 1px),
+      linear-gradient(90deg, var(--structure) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.35;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, black 30%, transparent 80%);
+  }
+
+  .grid-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(138,149,163,0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(138,149,163,0.5) 1px, transparent 1px);
+    background-size: 240px 240px;
+  }
+
+  /* Corner crop marks - drafting table feel */
+  .crop {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    opacity: 0.5;
+  }
+  .crop::before, .crop::after {
+    content: '';
+    position: absolute;
+    background: var(--grid-line);
+  }
+  .crop::before { width: 100%; height: 1px; top: 50%; }
+  .crop::after { width: 1px; height: 100%; left: 50%; }
+  .crop.tl { top: 32px; left: 32px; }
+  .crop.tr { top: 32px; right: 32px; }
+  .crop.bl { bottom: 32px; left: 32px; }
+  .crop.br { bottom: 32px; right: 32px; }
+
+  /* Annotation labels - surveyor stamps */
+  .annotation {
+    position: absolute;
+    font-family: 'SF Mono', 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--grid-line);
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeInLabel 1.2s ease forwards;
+  }
+  .annotation.loc-1 { top: 48px; left: 64px; animation-delay: 1.6s; }
+  .annotation.loc-2 { bottom: 48px; right: 64px; text-align: right; animation-delay: 1.8s; }
+  .annotation.loc-2 span { display: block; }
+
+  @keyframes fadeInLabel {
+    to { opacity: 0.55; }
+  }
+
+  /* Main content */
+  .stage {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 24px;
+    max-width: 1100px;
+  }
+
+  .eyebrow {
+    font-family: 'SF Mono', 'Courier New', monospace;
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: riseIn 0.8s ease forwards;
+    animation-delay: 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .eyebrow::before, .eyebrow::after {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--amber);
+    opacity: 0.6;
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 7vw, 5.6rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+    margin-bottom: 36px;
+  }
+
+  h1 .line {
+    display: block;
+    overflow: hidden;
+  }
+
+  h1 .line span {
+    display: block;
+    transform: translateY(110%);
+    animation: draftReveal 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  h1 .line:nth-child(1) span { animation-delay: 0.45s; }
+  h1 .line:nth-child(2) span {
+    animation-delay: 0.62s;
+    color: var(--amber);
+  }
+
+  @keyframes draftReveal {
+    to { transform: translateY(0); }
+  }
+
+  .ruler {
+    position: relative;
+    width: 0;
+    height: 1px;
+    background: var(--grid-line);
+    margin: 0 auto 36px;
+    animation: rulerGrow 1.1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    animation-delay: 1.1s;
+    opacity: 0.5;
+  }
+
+  @keyframes rulerGrow {
+    to { width: 180px; }
+  }
+
+  .stamp {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 14px;
+    font-family: 'SF Mono', 'Courier New', monospace;
+    opacity: 0;
+    animation: stampIn 0.7s ease forwards;
+    animation-delay: 1.35s;
+  }
+
+  @keyframes stampIn {
+    from { opacity: 0; transform: scale(0.94); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .stamp .label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--grid-line);
+    text-transform: uppercase;
+  }
+
+  .stamp .quarter {
+    font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+    color: var(--paper);
+    letter-spacing: 0.08em;
+    font-weight: 500;
+    padding: 6px 16px;
+    border: 1px solid var(--amber);
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eyebrow, h1 .line span, .ruler, .stamp, .annotation {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .ruler { width: 180px; }
+  }
+
+  @media (max-width: 640px) {
+    .annotation.loc-1, .annotation.loc-2 { display: none; }
+    .crop { width: 18px; height: 18px; }
+    .crop.tl, .crop.tr { top: 20px; }
+    .crop.bl, .crop.br { bottom: 20px; }
+    .crop.tl, .crop.bl { left: 20px; }
+    .crop.tr, .crop.br { right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="grid-bg"></div>
+
+  <div class="crop tl"></div>
+  <div class="crop tr"></div>
+  <div class="crop bl"></div>
+  <div class="crop br"></div>
+
+  <div class="annotation loc-1">REV. 01 — DRAFT</div>
+  <div class="annotation loc-2"><span>SCALE NTS</span><span>SITE: IN</span></div>
+
+  <main class="stage">
+    <div class="eyebrow">In development</div>
+    <h1>
+      <span class="line"><span>A change is coming to</span></span>
+      <span class="line"><span>India's real estate.</span></span>
+    </h1>
+    <div class="ruler"></div>
+    <div class="stamp">
+      <span class="label">Breaking ground</span>
+      <span class="quarter">Q3 2026</span>
+    </div>
+  </main>
+
+</body>
+</html>
